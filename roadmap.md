@@ -39,3 +39,6 @@
 - [x] 45 pruebas pasan; saldo real cero, menú admin y alta preparada comprobados con sesión. Ventas móviles comprobadas con simulación 20 → 19 → 9; venta real y permiso comercial de extremo a extremo no comprobados porque no se autorizó crear cuenta de prueba.
 - [x] Venta desde Stock eligiendo serie y fracción, con décimos restantes por serie; 49 pruebas y revisión visual sin errores. No se ejecutó una venta real.
 - [x] Sustituir solo Administración de Navidad por 86 números, 213 series y 2.130 décimos de las fotos, incluidas las tachadas; 9 décimos en locales conservados.
+- [x] Aviso de Safari: certificado y HTTPS válidos, apertura correcta en el motor de Safari y confirmada por el usuario; bibliotecas con avisos de seguridad actualizadas.
+- [x] App Android independiente (stock en el teléfono, alta de series, venta de décimo/serie, lectura de código): flujo probado en vista rápida; icono, gráfico, 4 capturas y textos de Google Play listos.
+- [ ] Probar en emulador/teléfono Android real: aún no existe compilación nativa (se genera al abrir el simulador o Instalar). Lectura con cámara en Android pendiente; hoy admite teclado o lector láser.

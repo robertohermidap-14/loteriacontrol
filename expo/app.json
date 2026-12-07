@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "LOTERIACONTROL",
+    "name": "Lotería Equipo",
     "slug": "p328b114ba5da4994810502b89c1a5745",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p328b114ba5da4994810502b89c1a5745",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,

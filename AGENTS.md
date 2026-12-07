@@ -35,3 +35,5 @@
 
 - Compact receipt grouping is presentation-only; grouped settlement distributes deltas over unchanged source-row order to preserve transactional stock accounting.
 - Delivery identity is an immutable authenticated-profile snapshot set by a database trigger and included in the capability-only receipt projection, never inferred from the viewer.
+
+- The Expo app under expo/ is standalone: state lives on-device via expo/lib/almacen.ts and pure rules in expo/lib/stock.ts (tested from src/test); it must not call the web backend.

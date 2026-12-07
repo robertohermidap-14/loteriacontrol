@@ -1,0 +1,23 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Lotería Equipo",
+        "subtitle": "Stock de décimos al momento",
+        "description": "Lotería Equipo es el taco de décimos en el bolsillo del vendedor.\n\nAnota los números y series que llevas, busca un número escribiendo sus cinco cifras o leyendo el código de barras del décimo, y descuenta cada venta con un toque: un décimo suelto o la serie completa.\n\nVes siempre cuántos décimos quedan de cada número y de cada serie, y cuánto has vendido hoy. Si te equivocas, deshaces la venta al instante.\n\nLos datos se guardan solo en tu teléfono: no hace falta cuenta ni conexión.",
+        "keywords": ["inventario", "ventas", "series", "administración", "navidad", "escáner", "control"],
+        "promoText": "Controla los décimos que llevas y descuenta cada venta con un toque."
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Lotería Equipo",
+        "shortDescription": "Controla tu stock de décimos de lotería y descuenta cada venta con un toque.",
+        "fullDescription": "Lotería Equipo ayuda a los vendedores de una administración de lotería a llevar el control del stock de décimos desde el teléfono.\n\nAñade cada número de lotería con sus series: cada serie entra con sus diez décimos. Busca un número escribiendo sus cinco cifras o leyendo el código de barras del décimo con un lector, y la app abre el número directamente.\n\nAl vender, descuenta un décimo suelto o una serie completa con un toque. La app muestra cuántos décimos quedan de cada serie y de cada número, y el importe vendido en el día. Una venta anotada por error se deshace al momento.\n\nEl stock se guarda solo en el teléfono, sin cuentas ni registro."
+      }
+    }
+  }
+}
