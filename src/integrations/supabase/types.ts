@@ -581,6 +581,16 @@ export type Database = {
         }
         Returns: Json
       }
+      vender_stock_seleccion: {
+        Args: {
+          p_fraccion: string
+          p_loteria: string
+          p_numero: string
+          p_serie: string
+          p_solicitud: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
       app_role: "admin" | "comercial"

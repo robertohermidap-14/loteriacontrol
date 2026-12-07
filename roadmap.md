@@ -37,3 +37,5 @@
 - [x] Gestión de altas y eliminación de lotería exclusiva de administración, con comprobación de rol y permisos de acceso.
 - [x] Venta rápida desde Stock de un décimo o una serie completa, con descuento transaccional e idempotente.
 - [x] 45 pruebas pasan; saldo real cero, menú admin y alta preparada comprobados con sesión. Ventas móviles comprobadas con simulación 20 → 19 → 9; venta real y permiso comercial de extremo a extremo no comprobados porque no se autorizó crear cuenta de prueba.
+- [ ] Venta desde Stock eligiendo serie y fracción, con décimos restantes por serie.
+- [ ] Transcribir las tres fotos de stock real; carga pendiente de confirmar sustitución/adición y líneas tachadas.

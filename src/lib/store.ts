@@ -107,6 +107,11 @@ export const actions = {
     const {error} = await supabase.rpc("vender_stock_rapido", {p_numero:numero,p_loteria:loteriaActual(),p_cantidad:cantidad,p_solicitud:solicitud});
     if(error) throw new Error(error.message);
   })()),
+  venderSeleccion: (numero: string, serie: string, fraccion: string, solicitud: string) => done((async () => {
+    const {data,error} = await supabase.rpc("vender_stock_seleccion", {p_numero:numero,p_loteria:loteriaActual(),p_serie:serie,p_fraccion:fraccion,p_solicitud:solicitud});
+    if(error) throw new Error(error.message);
+    return data as {numero:string;serie:string;fraccion:string|null;cantidad:number;restantes:number};
+  })()),
   eliminarNumero: (numero: string) => done((async () => {
     const {error} = await supabase.rpc("gestionar_stock_admin", {p_numero:numero,p_loteria:loteriaActual(),p_items:[],p_eliminar:true});
     if(error) throw new Error(error.message);
