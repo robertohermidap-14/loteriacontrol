@@ -23,6 +23,7 @@ export type Database = {
           id: string
           token_hash: string
         }
+        ComputedFields: never
         Insert: {
           albaran_id: string
           creado_at?: string
@@ -59,7 +60,7 @@ export type Database = {
           firma: string
           firma_cobro: string
           id: string
-          lineas: Json
+          lineas: NonNullable<Json>
           local_id: string
           loteria: string
           receptor_dni: string
@@ -67,6 +68,7 @@ export type Database = {
           tipo: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           cobrado_por?: string
           entregado_por?: string
@@ -76,7 +78,7 @@ export type Database = {
           firma?: string
           firma_cobro?: string
           id: string
-          lineas?: Json
+          lineas?: NonNullable<Json>
           local_id: string
           loteria?: string
           receptor_dni?: string
@@ -93,7 +95,7 @@ export type Database = {
           firma?: string
           firma_cobro?: string
           id?: string
-          lineas?: Json
+          lineas?: NonNullable<Json>
           local_id?: string
           loteria?: string
           receptor_dni?: string
@@ -118,6 +120,7 @@ export type Database = {
           real_tarjeta: number
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           creado_por: string
           dia: string
@@ -164,6 +167,7 @@ export type Database = {
           real_tarjeta: number
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           creado_por: string
           dia: string
@@ -208,6 +212,7 @@ export type Database = {
           telefono: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           direccion?: string
           email?: string
@@ -244,6 +249,7 @@ export type Database = {
           serie: string
           ubicacion: string
         }
+        ComputedFields: never
         Insert: {
           cantidad?: number
           created_at?: string
@@ -274,16 +280,17 @@ export type Database = {
           fecha: string
           firma: string
           importe: number
-          lineas: Json
+          lineas: NonNullable<Json>
           solicitud: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           albaran_id: string
           fecha?: string
           firma: string
           importe: number
-          lineas: Json
+          lineas: NonNullable<Json>
           solicitud: string
           usuario_id: string
         }
@@ -292,7 +299,7 @@ export type Database = {
           fecha?: string
           firma?: string
           importe?: number
-          lineas?: Json
+          lineas?: NonNullable<Json>
           solicitud?: string
           usuario_id?: string
         }
@@ -318,6 +325,7 @@ export type Database = {
           persona: string
           telefono: string
         }
+        ComputedFields: never
         Insert: {
           codigo_cliente?: number
           created_at?: string
@@ -356,6 +364,7 @@ export type Database = {
           solicitud: string | null
           usuario_id: string | null
         }
+        ComputedFields: never
         Insert: {
           albaran_id: string
           fecha?: string
@@ -401,6 +410,7 @@ export type Database = {
           nombre: string
           telefono: string
         }
+        ComputedFields: never
         Insert: {
           apellidos?: string
           codigo?: string
@@ -422,19 +432,20 @@ export type Database = {
       stock_solicitudes: {
         Row: {
           fecha: string
-          resultado: Json
+          resultado: NonNullable<Json>
           solicitud: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           fecha?: string
-          resultado: Json
+          resultado: NonNullable<Json>
           solicitud: string
           usuario_id: string
         }
         Update: {
           fecha?: string
-          resultado?: Json
+          resultado?: NonNullable<Json>
           solicitud?: string
           usuario_id?: string
         }
@@ -446,6 +457,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -463,15 +475,16 @@ export type Database = {
           fecha: string
           loteria: string
           numero: string
-          resultado: Json
+          resultado: NonNullable<Json>
           solicitud: string
           usuario_id: string
         }
+        ComputedFields: never
         Insert: {
           fecha?: string
           loteria: string
           numero: string
-          resultado: Json
+          resultado: NonNullable<Json>
           solicitud: string
           usuario_id: string
         }
@@ -479,7 +492,7 @@ export type Database = {
           fecha?: string
           loteria?: string
           numero?: string
-          resultado?: Json
+          resultado?: NonNullable<Json>
           solicitud?: string
           usuario_id?: string
         }
