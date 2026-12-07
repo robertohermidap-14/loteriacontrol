@@ -33,7 +33,7 @@
 - [x] Confirmar devoluciones sin cobro adicional y regenerar el PDF actualizado; comprobado con albarán temporal sin modificar ALB-3LZXHNOY.
 
 - Verificación: cobro de 160 € y devolución de 2 décimos dejó saldo 0, stock local 0 y devolución central 2; venta por entrada de lector redujo stock central de 2 a 1. Datos temporales eliminados. Cámara física y lector real pendientes de prueba en dispositivo.
-- [ ] Vaciar stock de todas las loterías y locales conservando clientes e historial.
-- [ ] Gestión de altas y eliminación de lotería exclusiva de administración.
-- [ ] Venta rápida desde Stock de un décimo o una serie completa, con descuento seguro e inmediato.
-- [ ] Comprobar permisos, ventas y saldo cero final.
+- [x] Vaciar stock de todas las loterías y locales conservando clientes e historial: 0 décimos, 107 clientes y 9 albaranes.
+- [x] Gestión de altas y eliminación de lotería exclusiva de administración, con comprobación de rol y permisos de acceso.
+- [x] Venta rápida desde Stock de un décimo o una serie completa, con descuento transaccional e idempotente.
+- [x] 45 pruebas pasan; saldo real cero, menú admin y alta preparada comprobados con sesión. Ventas móviles comprobadas con simulación 20 → 19 → 9; venta real y permiso comercial de extremo a extremo no comprobados porque no se autorizó crear cuenta de prueba.
