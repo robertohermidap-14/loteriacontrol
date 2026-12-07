@@ -7,6 +7,7 @@ import { CENTRAL, useStore, type Decimo } from "@/lib/store";
 import { Input } from "@/components/ui/input";
 import { StockNumero } from "@/components/StockNumero";
 import { stockLocales } from "@/lib/contabilidad";
+import { VentaRapida } from "@/components/VentaRapida";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -47,7 +48,8 @@ function Index() {
   <div className="divide-y divide-border">{numeros.map(num=>{
    const items=grupos.get(num) ?? [];const centrales=items.filter(d=>d.ubicacion===CENTRAL);const porLocal=stockLocales(items,albaranes,num);const open=abierto===num;
    return <div key={num}><Button variant="ghost" className="h-auto w-full justify-start gap-3 rounded-none px-3 py-4 text-left" aria-expanded={open} onClick={()=>setAbierto(open?null:num)}><span className="font-mono text-2xl font-bold">{num}</span><span className="flex-1 text-sm font-normal text-muted-foreground">{porLocal.size>0?`${porLocal.size} locales`:"Administración"}</span><span className="text-xl font-bold">{suma(centrales)}</span><ChevronDown className={open?"rotate-180":""}/></Button>
-    {open && <StockNumero numero={num} items={items} locales={locales}/>}
+     <VentaRapida numero={num} items={items}/>
+     {open && <StockNumero numero={num} items={items} locales={locales}/>}
    </div>;
   })}</div>
   {!cargado && <p className="py-6 text-muted-foreground">Cargando stock…</p>}

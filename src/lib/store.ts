@@ -103,8 +103,21 @@ export const actions = {
     if(error) throw new Error(error.message);
     return data as {numero:string;serie:string;fraccion:string};
   })()),
-  altaDecimo: (d: Omit<Decimo, "id">) => done(addStock(d)),
-  altaBloque: (items: Omit<Decimo, "id">[]) => done((async () => { for (const d of items) await addStock(d); })()),
+  venderRapido: (numero: string, cantidad: 1 | 10, solicitud: string) => done((async () => {
+    const {error} = await supabase.rpc("vender_stock_rapido", {p_numero:numero,p_loteria:loteriaActual(),p_cantidad:cantidad,p_solicitud:solicitud});
+    if(error) throw new Error(error.message);
+  })()),
+  eliminarNumero: (numero: string) => done((async () => {
+    const {error} = await supabase.rpc("gestionar_stock_admin", {p_numero:numero,p_loteria:loteriaActual(),p_items:[],p_eliminar:true});
+    if(error) throw new Error(error.message);
+  })()),
+  altaDecimo: (d: Omit<Decimo, "id">) => actions.altaBloque([d]),
+  altaBloque: (items: Omit<Decimo, "id">[]) => done((async () => {
+    const numero=items[0]?.numero;
+    if(!numero || items.some(d=>d.numero!==numero)) throw new Error("Selecciona un único número");
+    const {error}=await supabase.rpc("gestionar_stock_admin",{p_numero:numero,p_loteria:loteriaActual(),p_items:items as unknown as Json,p_eliminar:false});
+    if(error) throw new Error(error.message);
+  })()),
   ponerEnVenta: (id: string, cantidad?: number) => done((async () => {
     const d = state.decimos.find((x) => x.id === id);
     if (!d || d.estado === "venta") return;

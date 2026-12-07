@@ -536,6 +536,15 @@ export type Database = {
         }
         Returns: string
       }
+      gestionar_stock_admin: {
+        Args: {
+          p_eliminar?: boolean
+          p_items: Json
+          p_loteria: string
+          p_numero: string
+        }
+        Returns: undefined
+      }
       guardar_rangos_stock: {
         Args: { p_loteria: string; p_numero: string; p_rangos: Json }
         Returns: number
@@ -561,6 +570,15 @@ export type Database = {
       }
       vender_decimo: {
         Args: { p_loteria: string; p_numero: string; p_solicitud: string }
+        Returns: Json
+      }
+      vender_stock_rapido: {
+        Args: {
+          p_cantidad: number
+          p_loteria: string
+          p_numero: string
+          p_solicitud: string
+        }
         Returns: Json
       }
     }

@@ -10,7 +10,6 @@ import { LOTERIAS, seleccionarLoteria, useLoteria } from "@/lib/loteria";
 const nav = [
   { to: "/", label: "Stock", icon: Grid3x3 },
   { to: "/escaner", label: "Vender", icon: ScanLine },
-  { to: "/inventario", label: "Entradas", icon: Package },
   { to: "/locales", label: "Depósitos", icon: Store },
   { to: "/asignar", label: "Entregar", icon: Truck },
   { to: "/caja", label: "Caja", icon: Wallet },
@@ -24,7 +23,7 @@ function Shell({ children }: { children: ReactNode }) {
   const sesion = useSesion();
   const config = useConfig();
   const loteria=useLoteria();
-  const items = sesion.esAdmin ? [...nav, { to: "/usuarios", label: "Admin", icon: Users }] : nav;
+  const items = sesion.esAdmin ? [...nav, { to: "/inventario", label: "Lotería", icon: Package }, { to: "/usuarios", label: "Admin", icon: Users }] : nav;
   return (
     <>
     <div className="min-h-screen bg-background pb-24">
