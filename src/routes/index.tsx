@@ -1,3 +1,4 @@
+import { ordenarPorTerminacion } from "@/lib/orden";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChevronDown, Search, ScanBarcode, Package, Store } from "lucide-react";
@@ -34,7 +35,7 @@ function Index() {
  const depositos=disponibles.filter(d=>d.ubicacion!==CENTRAL);
  const grupos=new Map<string,Decimo[]>();
  for(const d of disponibles) if(d.numero.includes(q) && (t===null || d.numero.endsWith(String(t)))) grupos.set(d.numero,[...(grupos.get(d.numero) ?? []),d]);
- const numeros=[...grupos.keys()].sort();
+ const numeros=t===null?[...grupos.keys()].sort():ordenarPorTerminacion([...grupos.keys()]);
  return <>
   <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><PageTitle>Control de stock</PageTitle><Button asChild><Link to="/escaner"><ScanBarcode/>Vender por escaneo</Link></Button></div>
   <div className="mb-7 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border py-5 sm:grid-cols-2">
@@ -44,9 +45,10 @@ function Index() {
   <div className="relative mb-4"><Search className="absolute left-3 top-4 h-4 w-4 text-muted-foreground"/><Input aria-label="Buscar número en stock" className="h-12 pl-10" placeholder="Buscar número…" inputMode="numeric" value={q} onChange={e=>setQ(e.target.value.replace(/\D/g,""))}/></div>
   <div className="mb-6 flex flex-wrap gap-2"><Button variant={t===null?"default":"secondary"} onClick={()=>setT(null)}>Todos</Button>{Array.from({length:10},(_,i)=><Button key={i} size="icon" className="font-mono text-lg" aria-label={`Terminación ${i}`} variant={t===i?"default":"secondary"} onClick={()=>{setT(i);setAbierto(null)}}>{i}</Button>)}</div>
   <div className="mb-2 grid grid-cols-[1fr_auto] border-b border-border px-3 pb-3 text-sm font-semibold text-muted-foreground"><span>Número / ubicación</span><span>Stock administración</span></div>
-  <div className="divide-y divide-border">{numeros.map(num=>{
+  <div className="divide-y divide-border">{numeros.map((num,i)=>{
    const items=grupos.get(num) ?? [];const centrales=items.filter(d=>d.ubicacion===CENTRAL);const porLocal=stockLocales(items,albaranes,num);const open=abierto===num;
-   return <div key={num}><Button variant="ghost" className="h-auto w-full justify-start gap-3 rounded-none px-3 py-4 text-left" aria-expanded={open} onClick={()=>setAbierto(open?null:num)}><span className="font-mono text-2xl font-bold">{num}</span><span className="flex-1 text-sm font-normal text-muted-foreground">{porLocal.size>0?`${porLocal.size} locales`:"Administración"}</span><span className="text-xl font-bold">{suma(centrales)}</span><ChevronDown className={open?"rotate-180":""}/></Button>
+   const dec=num.slice(-2);const cabecera=t!==null && numeros[i-1]?.slice(-2)!==dec;
+   return <div key={num}>{cabecera && <p className="bg-muted px-3 py-1.5 font-mono text-sm font-semibold text-muted-foreground">Terminación {dec}</p>}<Button variant="ghost" className="h-auto w-full justify-start gap-3 rounded-none px-3 py-4 text-left" aria-expanded={open} onClick={()=>setAbierto(open?null:num)}><span className="font-mono text-2xl font-bold">{num}</span><span className="flex-1 text-sm font-normal text-muted-foreground">{porLocal.size>0?`${porLocal.size} locales`:"Administración"}</span><span className="text-xl font-bold">{suma(centrales)}</span><ChevronDown className={open?"rotate-180":""}/></Button>
      {open && <StockNumero numero={num} items={items} locales={locales}/>}
    </div>;
   })}</div>
