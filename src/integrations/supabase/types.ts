@@ -578,6 +578,10 @@ export type Database = {
         }
         Returns: Json
       }
+      sumar_stock_rapido: {
+        Args: { p_loteria: string; p_numero: string; p_solicitud: string }
+        Returns: Json
+      }
       vender_decimo: {
         Args: { p_loteria: string; p_numero: string; p_solicitud: string }
         Returns: Json

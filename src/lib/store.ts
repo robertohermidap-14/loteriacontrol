@@ -104,8 +104,14 @@ export const actions = {
     return data as {numero:string;serie:string;fraccion:string};
   })()),
   venderRapido: (numero: string, cantidad: 1 | 10, solicitud: string) => done((async () => {
-    const {error} = await supabase.rpc("vender_stock_rapido", {p_numero:numero,p_loteria:loteriaActual(),p_cantidad:cantidad,p_solicitud:solicitud});
+    const {data,error} = await supabase.rpc("vender_stock_rapido", {p_numero:numero,p_loteria:loteriaActual(),p_cantidad:cantidad,p_solicitud:solicitud});
     if(error) throw new Error(error.message);
+    return data as {detalle?:{serie:string;fraccion:string}[]};
+  })()),
+  sumarRapido: (numero: string, solicitud: string) => done((async () => {
+    const {data,error} = await supabase.rpc("sumar_stock_rapido", {p_numero:numero,p_loteria:loteriaActual(),p_solicitud:solicitud});
+    if(error) throw new Error(error.message);
+    return data as {serie:string;fraccion:string};
   })()),
   venderSeleccion: (numero: string, serie: string, fraccion: string, solicitud: string) => done((async () => {
     const {data,error} = await supabase.rpc("vender_stock_seleccion", {p_numero:numero,p_loteria:loteriaActual(),p_serie:serie,p_fraccion:fraccion,p_solicitud:solicitud});

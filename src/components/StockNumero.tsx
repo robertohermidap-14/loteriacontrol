@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Check, ChevronDown, Loader2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { Check, ChevronDown, Loader2, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,7 @@ type Modo = "activar" | "asignar" | "vender";
 export function StockNumero({ numero, items, locales }: { numero: string; items: Decimo[]; locales: Local[] }) {
   const sesion = useSesion();
   const [ubicacion, setUbicacion] = useState<string | null>(null);
-  const [modo, setModo] = useState<Modo>("vender");
+  const [modo, setModo] = useState<Modo>("activar");
   const [rangos, setRangos] = useState<RangoStock[]>([]);
   const [busy, setBusy] = useState(false);
   const [guardado, setGuardado] = useState(false);
@@ -26,21 +26,59 @@ export function StockNumero({ numero, items, locales }: { numero: string; items:
   const centrales = items.filter(d => d.ubicacion === CENTRAL && d.cantidad > 0);
   const seleccion = aplicarRangos(centrales, rangos);
   const local = locales.find(l => l.id === localId);
+  const [rapido, setRapido] = useState<"restar" | "sumar" | null>(null);
+  const ocupado = useRef(false);
+  const pendientes = useRef<{ restar?: string; sumar?: string }>({});
+  const enVenta = centrales.some(d => d.estado === "venta");
+
+  async function ajustar(tipo: "restar" | "sumar") {
+    if (ocupado.current) return;
+    ocupado.current = true;
+    setRapido(tipo);
+    const solicitud = pendientes.current[tipo] ?? crypto.randomUUID();
+    pendientes.current[tipo] = solicitud;
+    try {
+      if (tipo === "restar") {
+        const r = await actions.venderRapido(numero, 1, solicitud);
+        const d = r.detalle?.[0];
+        toast.success(d ? `${numero}: −1 décimo · serie ${d.serie}, fracción ${d.fraccion}` : `${numero}: −1 décimo`);
+      } else {
+        const r = await actions.sumarRapido(numero, solicitud);
+        toast.success(`${numero}: +1 décimo · serie ${r.serie}, fracción ${r.fraccion}`);
+      }
+      delete pendientes.current[tipo];
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "No se pudo actualizar el stock");
+    } finally {
+      ocupado.current = false;
+      setRapido(null);
+    }
+  }
 
   return <div className="space-y-3 border-t border-border p-3">
     {ubicaciones.map(id => {
       const lista = items.filter(d => d.ubicacion === id && d.cantidad > 0);
       const open = ubicacion === id;
       return <section key={id}>
-        <Button variant="secondary" className="h-auto min-h-14 w-full flex-wrap justify-start gap-2 whitespace-normal text-left" aria-expanded={open} onClick={() => setUbicacion(open ? null : id)}>
+        <div className="flex items-stretch gap-2">
+        <Button variant="secondary" className="h-auto min-h-14 min-w-0 flex-1 flex-wrap justify-start gap-2 whitespace-normal text-left" aria-expanded={open} onClick={() => setUbicacion(open ? null : id)}>
           <span className="flex-1 font-semibold">{nombreUbicacion(id, locales)}</span>
           <span>{lista.reduce((s, d) => s + d.cantidad, 0)} décimos · {new Set(lista.map(d => d.serie)).size} series</span>
           <ChevronDown className={open ? "rotate-180" : ""} />
         </Button>
+        {id === CENTRAL && <>
+          <Button size="icon" variant="outline" className="h-auto min-h-14 w-14 shrink-0" aria-label={`Restar un décimo de ${numero} en Administración`} disabled={rapido !== null || !enVenta} onClick={() => void ajustar("restar")}>
+            {rapido === "restar" ? <Loader2 className="motion-safe:animate-spin" /> : <Minus />}
+          </Button>
+          {sesion.esAdmin && <Button size="icon" className="h-auto min-h-14 w-14 shrink-0" aria-label={`Sumar un décimo de ${numero} en Administración`} disabled={rapido !== null} onClick={() => void ajustar("sumar")}>
+            {rapido === "sumar" ? <Loader2 className="motion-safe:animate-spin" /> : <Plus />}
+          </Button>}
+        </>}
+        </div>
         {open && <div className="space-y-4 py-4">
           {id === CENTRAL ? <>
             <div className="grid grid-cols-3 gap-2">
-              <Button variant={modo === "vender" ? "default" : "outline"} disabled={busy || rangos.length > 0} onClick={() => setModo("vender")}>Restar / Sumar</Button>
+              <Button variant={modo === "vender" ? "default" : "outline"} disabled={busy || rangos.length > 0} onClick={() => setModo("vender")}>Por serie</Button>
               <Button variant={modo === "activar" ? "default" : "outline"} disabled={busy} onClick={() => setModo("activar")}>Activar series</Button>
               <Button variant={modo === "asignar" ? "default" : "outline"} disabled={busy || rangos.length > 0} onClick={() => setModo("asignar")}>Asignar</Button>
             </div>
