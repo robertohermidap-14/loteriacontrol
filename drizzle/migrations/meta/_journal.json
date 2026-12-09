@@ -120,6 +120,13 @@
       "when": 1796667002339,
       "tag": "0016_ajustar_serie_completa_en_venta_seleccionada",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796808746312,
+      "tag": "0017_sumar_stock_central",
+      "breakpoints": true
     }
   ]
 }

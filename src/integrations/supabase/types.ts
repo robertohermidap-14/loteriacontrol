@@ -568,6 +568,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      sumar_stock_central: {
+        Args: {
+          p_fraccion: string
+          p_loteria: string
+          p_numero: string
+          p_serie: string
+          p_solicitud: string
+        }
+        Returns: Json
+      }
       vender_decimo: {
         Args: { p_loteria: string; p_numero: string; p_solicitud: string }
         Returns: Json

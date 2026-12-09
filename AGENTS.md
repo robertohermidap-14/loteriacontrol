@@ -37,3 +37,4 @@
 - Delivery identity is an immutable authenticated-profile snapshot set by a database trigger and included in the capability-only receipt projection, never inferred from the viewer.
 
 - The Expo app under expo/ is standalone: state lives on-device via expo/lib/almacen.ts and pure rules in expo/lib/stock.ts (tested from src/test); it must not call the web backend.
+- Direct central stock additions use the admin-only idempotent sumar_stock_central RPC, which inserts only fractions absent from every location, so a physical ticket can never be duplicated.

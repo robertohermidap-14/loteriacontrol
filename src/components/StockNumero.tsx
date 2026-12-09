@@ -6,14 +6,16 @@ import { Input } from "@/components/ui/input";
 import { SeleccionSeries } from "@/components/SeleccionSeries";
 import { EntregaStock } from "@/components/EntregaStock";
 import { VentaRapida } from "@/components/VentaRapida";
+import { useSesion } from "@/lib/sesion";
 import { actions, CENTRAL, nombreUbicacion, type Decimo, type Local } from "@/lib/store";
 import { aplicarRangos, type RangoStock } from "@/lib/seleccion-stock";
 
 type Modo = "activar" | "asignar" | "vender";
 
 export function StockNumero({ numero, items, locales }: { numero: string; items: Decimo[]; locales: Local[] }) {
+  const sesion = useSesion();
   const [ubicacion, setUbicacion] = useState<string | null>(null);
-  const [modo, setModo] = useState<Modo>("activar");
+  const [modo, setModo] = useState<Modo>("vender");
   const [rangos, setRangos] = useState<RangoStock[]>([]);
   const [busy, setBusy] = useState(false);
   const [guardado, setGuardado] = useState(false);
@@ -38,11 +40,11 @@ export function StockNumero({ numero, items, locales }: { numero: string; items:
         {open && <div className="space-y-4 py-4">
           {id === CENTRAL ? <>
             <div className="grid grid-cols-3 gap-2">
+              <Button variant={modo === "vender" ? "default" : "outline"} disabled={busy || rangos.length > 0} onClick={() => setModo("vender")}>Restar / Sumar</Button>
               <Button variant={modo === "activar" ? "default" : "outline"} disabled={busy} onClick={() => setModo("activar")}>Activar series</Button>
               <Button variant={modo === "asignar" ? "default" : "outline"} disabled={busy || rangos.length > 0} onClick={() => setModo("asignar")}>Asignar</Button>
-              <Button variant={modo === "vender" ? "default" : "outline"} disabled={busy || rangos.length > 0} onClick={() => setModo("vender")}>Vender</Button>
             </div>
-            {modo === "vender" ? <VentaRapida numero={numero} items={centrales} /> : <>
+            {modo === "vender" ? <VentaRapida numero={numero} items={centrales} esAdmin={sesion.esAdmin} /> : <>
               <SeleccionSeries
                 key={modo}
                 items={modo === "asignar" ? centrales : seleccion}
