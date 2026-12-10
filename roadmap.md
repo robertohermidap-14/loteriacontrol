@@ -42,3 +42,4 @@
 - [x] Aviso de Safari: certificado y HTTPS válidos, apertura correcta en el motor de Safari y confirmada por el usuario; bibliotecas con avisos de seguridad actualizadas.
 - [x] App Android independiente (stock en el teléfono, alta de series, venta de décimo/serie, lectura de código): flujo probado en vista rápida; icono, gráfico, 4 capturas y textos de Google Play listos.
 - [ ] Probar en emulador/teléfono Android real: aún no existe compilación nativa (se genera al abrir el simulador o Instalar). Lectura con cámara en Android pendiente; hoy admite teclado o lector láser.
+- [x] Cargar stock de Reyes (sorteo 06-01-2027) en Administración desde las hojas de consignación: 898 series, 8.980 décimos, todos en venta.
