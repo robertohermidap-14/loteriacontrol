@@ -38,3 +38,4 @@
 
 - The Expo app under expo/ is standalone: state lives on-device via expo/lib/almacen.ts and pure rules in expo/lib/stock.ts (tested from src/test); it must not call the web backend.
 - Direct central stock additions use the admin-only idempotent sumar_stock_central RPC, which inserts only fractions absent from every location, so a physical ticket can never be duplicated.
+- Lottery set aside for a client stays a central stock row marked with decimos.apartado_para (never a separate location), so every central sale/delivery flow keeps working; quick and scan sales consume unreserved rows first. Pure summaries live in src/lib/apartados.ts.

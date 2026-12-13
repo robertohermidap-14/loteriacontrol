@@ -134,6 +134,13 @@
       "when": 1796809169359,
       "tag": "0018_sumar_stock_rapido",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797191766038,
+      "tag": "0019_apartado_para_local",
+      "breakpoints": true
     }
   ]
 }

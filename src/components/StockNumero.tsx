@@ -9,6 +9,7 @@ import { VentaRapida } from "@/components/VentaRapida";
 import { useSesion } from "@/lib/sesion";
 import { actions, CENTRAL, nombreUbicacion, type Decimo, type Local } from "@/lib/store";
 import { aplicarRangos, type RangoStock } from "@/lib/seleccion-stock";
+import { decimosLibres, resumenApartados } from "@/lib/apartados";
 
 type Modo = "activar" | "asignar" | "vender";
 
@@ -30,6 +31,22 @@ export function StockNumero({ numero, items, locales }: { numero: string; items:
   const ocupado = useRef(false);
   const pendientes = useRef<{ restar?: string; sumar?: string }>({});
   const enVenta = centrales.some(d => d.estado === "venta");
+  const apartados = resumenApartados(centrales);
+  const elegidos = centrales.filter(d => (cant[d.id] ?? 0) > 0);
+  async function apartar(ids: string[], destino: string | null, mensaje: string) {
+    if (busy || !ids.length) return;
+    setBusy(true);
+    try {
+      await actions.apartar(ids, destino);
+      setCant({});
+      setLocalId("");
+      toast.success(mensaje);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "No se pudo guardar");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function ajustar(tipo: "restar" | "sumar") {
     if (ocupado.current) return;
@@ -75,6 +92,13 @@ export function StockNumero({ numero, items, locales }: { numero: string; items:
           </Button>}
         </>}
         </div>
+        {id === CENTRAL && apartados.length > 0 && <div className="mt-2 space-y-2 rounded-md border border-dashed border-border p-3 text-sm">
+          <p><b>Libre:</b> {decimosLibres(centrales)} décimos</p>
+          {apartados.map(a => <div key={a.localId} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+            <p className="min-w-0"><b>Apartado para {nombreUbicacion(a.localId, locales)}:</b> {a.decimos} décimos · series {a.series.join(", ")}</p>
+            <Button variant="outline" className="min-h-12 shrink-0" disabled={busy} onClick={() => void apartar(centrales.filter(d => d.apartadoPara === a.localId).map(d => d.id), null, "Lotería liberada: vuelve a estar libre en Administración")}>Liberar</Button>
+          </div>)}
+        </div>}
         {open && <div className="space-y-4 py-4">
           {id === CENTRAL ? <>
             <div className="grid grid-cols-3 gap-2">
@@ -118,7 +142,13 @@ export function StockNumero({ numero, items, locales }: { numero: string; items:
                 <div className="max-h-64 space-y-2 overflow-y-auto">
                   {locales.filter(l => `${l.nombre} ${l.codigoCliente}`.toLowerCase().includes(busca.toLowerCase())).map(l => <Button key={l.id} variant="outline" className="w-full justify-start" onClick={() => setLocalId(l.id)}>{l.nombre}</Button>)}
                 </div>
-              </> : <EntregaStock local={local} cant={cant} onCancelar={() => setLocalId("")} />}</>}
+              </> : <>
+                <Button variant="secondary" className="h-auto min-h-14 w-full whitespace-normal" disabled={busy || !elegidos.length} onClick={() => void apartar(elegidos.map(d => d.id), local.id, `Apartado para ${local.nombre}; sigue en Administración`)}>
+                  {busy && <Loader2 className="motion-safe:animate-spin" />}Apartar en Administración para {local.nombre} · {elegidos.reduce((s, d) => s + d.cantidad, 0)} décimos
+                </Button>
+                <p className="text-sm text-muted-foreground">O bien entrégalo ahora y pasa al local:</p>
+                <EntregaStock local={local} cant={cant} onCancelar={() => setLocalId("")} />
+              </>}</>}
             </>}
           </> : <SeleccionSeries items={lista} soloLectura />}
         </div>}

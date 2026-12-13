@@ -239,6 +239,7 @@ export type Database = {
       }
       decimos: {
         Row: {
+          apartado_para: string | null
           cantidad: number
           created_at: string
           estado: string
@@ -251,6 +252,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          apartado_para?: string | null
           cantidad?: number
           created_at?: string
           estado?: string
@@ -262,6 +264,7 @@ export type Database = {
           ubicacion?: string
         }
         Update: {
+          apartado_para?: string | null
           cantidad?: number
           created_at?: string
           estado?: string
@@ -272,7 +275,15 @@ export type Database = {
           serie?: string
           ubicacion?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "decimos_apartado_para_fkey"
+            columns: ["apartado_para"]
+            isOneToOne: false
+            referencedRelation: "locales"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       liquidacion_solicitudes: {
         Row: {

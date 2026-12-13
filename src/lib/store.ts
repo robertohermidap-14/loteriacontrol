@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 export const CENTRAL = "central";
 export const PRECIO_DECIMO = 20;
 
-export type Decimo = { id: string; numero: string; serie: string; fraccion: string; cantidad: number; ubicacion: string; estado: "recepcion" | "venta"; loteria?: Loteria };
+export type Decimo = { id: string; numero: string; serie: string; fraccion: string; cantidad: number; ubicacion: string; estado: "recepcion" | "venta"; loteria?: Loteria; apartadoPara?: string };
 export type Local = { id: string; nombre: string; direccion: string; telefono: string; persona?: string; dni?: string; email?: string; codigoCliente?: number };
 export type Linea = { numero: string; serie: string; fraccion: string; cantidad: number; devueltos: number; pagados: number };
 export type Albaran = { id: string; localId: string; fecha: string; lineas: Linea[]; estado: "pendiente" | "parcial" | "pagado"; total: number; fechaPago?: string | undefined; tipo: "entrega" | "deposito"; receptorNombre: string; receptorDni: string; firma: string; cobradoPor: string; firmaCobro: string; entregadoPor?: string; loteria?: Loteria };
@@ -42,7 +42,7 @@ export async function recargar() {
     pagos: (p.data ?? []).map(x=>({...x,importe:Number(x.importe)})),
     cierres: c.data ?? [],
     cargado: true,
-    decimos: (d.data ?? []).map((x) => ({ id: x.id, numero: x.numero, serie: x.serie, fraccion: x.fraccion, cantidad: x.cantidad, ubicacion: x.ubicacion, estado: (x.estado as Decimo["estado"]) ?? "venta", loteria:x.loteria as Loteria })),
+    decimos: (d.data ?? []).map((x) => ({ id: x.id, numero: x.numero, serie: x.serie, fraccion: x.fraccion, cantidad: x.cantidad, ubicacion: x.ubicacion, estado: (x.estado as Decimo["estado"]) ?? "venta", loteria:x.loteria as Loteria, ...(x.apartado_para ? { apartadoPara: x.apartado_para } : {}) })),
     locales: (l.data ?? []).map((x) => ({ id: x.id, nombre: x.nombre, direccion: x.direccion, telefono: x.telefono, persona:x.persona,dni:x.dni,email:x.email,codigoCliente: x.codigo_cliente })),
     albaranes: (a.data ?? []).map((x) => ({ id: x.id, localId: x.local_id, fecha: x.fecha, lineas: x.lineas as unknown as Linea[], estado: x.estado as Albaran["estado"], total: Number(x.total), fechaPago: x.fecha_pago ?? undefined, tipo: (x.tipo as Albaran["tipo"]) ?? "entrega", receptorNombre: x.receptor_nombre, receptorDni: x.receptor_dni, firma: x.firma, cobradoPor: x.cobrado_por, firmaCobro: x.firma_cobro, entregadoPor:x.entregado_por, loteria:x.loteria as Loteria })),
   };
@@ -82,7 +82,7 @@ async function addStock(d: Omit<Decimo, "id">) {
   d={...d,loteria:d.loteria ?? loteriaActual()};
   const { data } = await supabase.from("decimos").select("id,cantidad").match({ numero: d.numero, serie: d.serie, fraccion: d.fraccion, ubicacion: d.ubicacion, estado: d.estado,loteria:d.loteria }).maybeSingle();
   if (data) await supabase.from("decimos").update({ cantidad: data.cantidad + d.cantidad }).eq("id", data.id);
-  else await supabase.from("decimos").insert({ ...d, id: uid() });
+  else { const { apartadoPara: _a, ...fila } = d; void _a; await supabase.from("decimos").insert({ ...fila, id: uid() }); }
 }
 async function subStock(id: string, n: number) {
   const { data } = await supabase.from("decimos").select("cantidad").eq("id", id).maybeSingle();
@@ -122,6 +122,13 @@ export const actions = {
     const {data,error} = await supabase.rpc("sumar_stock_central", {p_numero:numero,p_loteria:loteriaActual(),p_serie:serie,p_fraccion:fraccion,p_solicitud:solicitud});
     if(error) throw new Error(error.message);
     return data as {numero:string;serie:string;fraccion:string|null;cantidad:number;restantes:number};
+  })()),
+  /** Marca décimos de Administración como apartados para un local (o los libera con null); no los mueve. */
+  apartar: (ids: string[], localId: string | null) => done((async () => {
+    for (let i = 0; i < ids.length; i += 100) {
+      const { error } = await supabase.from("decimos").update({ apartado_para: localId }).in("id", ids.slice(i, i + 100)).eq("ubicacion", CENTRAL);
+      if (error) throw new Error(error.message);
+    }
   })()),
   eliminarNumero: (numero: string) => done((async () => {
     const {error} = await supabase.rpc("gestionar_stock_admin", {p_numero:numero,p_loteria:loteriaActual(),p_items:[],p_eliminar:true});

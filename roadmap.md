@@ -47,3 +47,6 @@
 - Idea mencionada por el usuario, sin pedir todavía: apartado en Caja con el valor del stock en tiempo real.
 - [x] Añadidos a Administración de Navidad los décimos sueltos de las cuatro hojas del 13-12 (20:39): 623 décimos (12.460 €), 138 series de 90 números; líneas repetidas de un mismo número/serie sumadas. Navidad central queda en 3.943 décimos. Las hojas no indican fracción: el usuario eligió dejarlas sin fracción: las 120 series incompletas (443 décimos) figuran como cantidad por serie, sin fracción.
 - [x] El usuario pidió después tener todas las series activas: las 120 series incompletas de Navidad vuelven a tener fracciones 1..n (numeración asumida, las hojas no la indican). Todo el stock está en venta.
+- [x] «Apartado para local»: lotería en Administración marcada para un local (Stock → Asignar → Apartar / Liberar; ficha del local; Entregar muestra lo apartado). Cargadas las hojas «Lotería de locales» de Navidad: 3.806 décimos apartados para 72 locales, 17 fichas nuevas.
+- [ ] Espera respuesta del usuario: tres líneas dudosas de las hojas de locales (Círculo Gacela 81189, Estanco Magdalena 41238, Molino Viejo 56228), si A TENDIÑA DE ROSA es la ficha A TENDAÑA DE MEIRAS, y la hoja «BARES REYES» que no entró en la foto.
+- [ ] Espera decisión del usuario: albarán MHL-0111-000019 de HOTEL REAL FERROL sigue pendiente tras retirar sus décimos.
