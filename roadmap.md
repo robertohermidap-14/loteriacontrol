@@ -43,5 +43,5 @@
 - [x] App Android independiente (stock en el teléfono, alta de series, venta de décimo/serie, lectura de código): flujo probado en vista rápida; icono, gráfico, 4 capturas y textos de Google Play listos.
 - [ ] Probar en emulador/teléfono Android real: aún no existe compilación nativa (se genera al abrir el simulador o Instalar). Lectura con cámara en Android pendiente; hoy admite teclado o lector láser.
 - [x] Cargar stock de Reyes (sorteo 06-01-2027) en Administración desde las hojas de consignación: 898 series, 8.980 décimos, todos en venta.
-- [x] Sustituir Administración de Navidad por las siete hojas del 13-12: 102 números, 332 series completas (200 € = 10 décimos), 3.320 décimos en venta; 9 décimos en depósito en un local conservados. El 39710 serie 150 se cargó tal como está impreso (posible errata de 38710).
+- [x] Sustituir Administración de Navidad por las siete hojas del 13-12: 102 números, 332 series completas (200 € = 10 décimos), 3.320 décimos en venta; 9 décimos en depósito en un local conservados. Corregido después: 39710 serie 150 era 38710; retirados los 9 décimos del 38726 en HOTEL REAL FERROL (Navidad queda en 101 números). El albarán MHL-0111-000019 sigue pendiente a la espera de decisión del usuario.
 - Idea mencionada por el usuario, sin pedir todavía: apartado en Caja con el valor del stock en tiempo real.
